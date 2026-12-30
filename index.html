@@ -325,54 +325,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .sha-row {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--glass-subtle);
-      border: 1px solid var(--glass-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .sha-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      flex-shrink: 0;
-    }
-
-    .sha-value {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      min-width: 0;
-    }
-
-    .sha-copy {
-      padding: 5px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid var(--glass-border);
-      color: var(--ink);
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
-      font-family: var(--font-sans);
-    }
-
-    .sha-copy:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
     .variant-list {
       display: grid;
       gap: 8px;
@@ -648,13 +600,6 @@
         padding: 14px 16px;
         font-size: 0.96rem;
       }
-      .sha-row {
-        flex-wrap: wrap;
-      }
-      .sha-value {
-        flex: 1 1 100%;
-        order: 3;
-      }
       .feature-row {
         padding: 16px;
       }
@@ -733,12 +678,6 @@
         </a>
 
         <p class="primary-meta" id="primary-meta">app-prod-universal-release.apk &middot; 88.1 MB &middot; v1.0</p>
-
-        <div class="sha-row" id="sha-row">
-          <span class="sha-label">SHA-256</span>
-          <span class="sha-value" id="sha-value">9f8281420e12923f42792e1250bcc76847b533f62bcbe3938ad0613c4d2d6215</span>
-          <button type="button" class="sha-copy" id="sha-copy">Copy</button>
-        </div>
 
         <div class="variant-list" id="variant-list" hidden></div>
 
@@ -893,22 +832,10 @@
       const primaryDownload = document.getElementById("primary-download");
       const primaryLabel = document.getElementById("primary-cta-label");
       const primaryMeta = document.getElementById("primary-meta");
-      const shaRow = document.getElementById("sha-row");
-      const shaValue = document.getElementById("sha-value");
-      const shaCopy = document.getElementById("sha-copy");
       const variantList = document.getElementById("variant-list");
       const notesWrap = document.getElementById("notes-wrap");
       const notesToggle = document.getElementById("notes-toggle");
       const releaseNotes = document.getElementById("release-notes");
-
-      shaCopy.addEventListener("click", () => {
-        navigator.clipboard.writeText(shaValue.textContent).then(() => {
-          shaCopy.textContent = "Copied";
-          setTimeout(() => {
-            shaCopy.textContent = "Copy";
-          }, 1600);
-        });
-      });
 
       function formatBytes(bytes) {
         if (!bytes) return "";
@@ -969,11 +896,6 @@
             primaryDownload.href = mainApk.browser_download_url;
             primaryLabel.textContent = "Download KS Music APK";
             primaryMeta.textContent = `${mainApk.name} · ${formatBytes(mainApk.size)} · ${mainApk.download_count.toLocaleString()} downloads · ${formatDate(latest.published_at)}`;
-
-            if (mainApk.digest) {
-              shaValue.textContent = mainApk.digest.replace(/^sha256:/i, "");
-              shaRow.hidden = false;
-            }
 
             if (apks.length > 1) {
               variantList.hidden = false;
