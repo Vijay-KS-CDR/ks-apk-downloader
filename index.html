@@ -139,11 +139,16 @@
       align-items: center;
     }
 
+    .hero-stage > * {
+      min-width: 0;
+    }
+
     .album-lockup {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 18px;
-      margin-bottom: 24px;
+      gap: 16px;
+      margin-bottom: 22px;
     }
 
     .logo-glass {
@@ -253,9 +258,10 @@
 
     .box-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding-bottom: 16px;
       margin-bottom: 18px;
       border-bottom: 1px solid var(--glass-border);
@@ -377,6 +383,7 @@
 
     .variant-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -593,15 +600,69 @@
       }
     }
 
+    .nav-mobile-cta {
+      display: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
     @media (max-width: 600px) {
       .nav-links {
         display: none;
       }
+      .nav-mobile-cta {
+        display: inline-flex;
+        align-items: center;
+      }
       main {
-        padding-top: 30px;
+        padding: 24px 0 48px;
+      }
+      .hero-stage {
+        gap: 24px;
+      }
+      .logo-glass {
+        width: 68px;
+        height: 68px;
+        border-radius: 18px;
+      }
+      .logo-glass img {
+        border-radius: 12px;
+      }
+      h1 {
+        font-size: clamp(1.85rem, 7.5vw, 2.4rem);
+      }
+      .hero-lead {
+        font-size: 0.96rem;
+        margin-bottom: 18px;
       }
       .glass-panel {
-        padding: 20px;
+        padding: 18px;
+      }
+      .primary-cta {
+        padding: 14px 16px;
+        font-size: 0.96rem;
+      }
+      .sha-row {
+        flex-wrap: wrap;
+      }
+      .sha-value {
+        flex: 1 1 100%;
+        order: 3;
+      }
+      .feature-row {
+        padding: 16px;
+      }
+      .guide-step {
+        padding: 16px;
+      }
+      .section-block {
+        margin-top: 44px;
       }
     }
   </style>
@@ -620,6 +681,7 @@
         <a href="#features">Sound &amp; Features</a>
         <a href="#install">How to Install</a>
       </nav>
+      <a class="nav-mobile-cta" href="https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk">Get APK</a>
     </div>
   </header>
 
@@ -661,17 +723,16 @@
           id="primary-download"
           class="primary-cta"
           href="https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk"
-          download="app-prod-universal-release.apk"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12" />
             <path d="m7 10 5 5 5-5" />
             <path d="M4 19h16" />
           </svg>
-          <span id="primary-cta-label">Download app-prod-universal-release.apk</span>
+          <span id="primary-cta-label">Download KS Music APK</span>
         </a>
 
-        <p class="primary-meta" id="primary-meta">88.1 MB &middot; v1.0 Universal APK</p>
+        <p class="primary-meta" id="primary-meta">app-prod-universal-release.apk &middot; 88.1 MB &middot; v1.0</p>
 
         <div class="sha-row" id="sha-row">
           <span class="sha-label">SHA-256</span>
@@ -906,9 +967,8 @@
           if (apks.length > 0) {
             const mainApk = pickPrimaryApk(apks);
             primaryDownload.href = mainApk.browser_download_url;
-            primaryDownload.setAttribute("download", mainApk.name);
-            primaryLabel.textContent = `Download ${mainApk.name}`;
-            primaryMeta.textContent = `${formatBytes(mainApk.size)} · ${mainApk.download_count.toLocaleString()} downloads · ${formatDate(latest.published_at)}`;
+            primaryLabel.textContent = "Download KS Music APK";
+            primaryMeta.textContent = `${mainApk.name} · ${formatBytes(mainApk.size)} · ${mainApk.download_count.toLocaleString()} downloads · ${formatDate(latest.published_at)}`;
 
             if (mainApk.digest) {
               shaValue.textContent = mainApk.digest.replace(/^sha256:/i, "");
@@ -925,15 +985,15 @@
                       <div class="variant-name">${apk.name}</div>
                       <div class="variant-size">${formatBytes(apk.size)}</div>
                     </div>
-                    <a class="variant-btn" href="${apk.browser_download_url}" download="${apk.name}">Download</a>
+                    <a class="variant-btn" href="${apk.browser_download_url}">Download</a>
                   </div>
                 `
                 )
                 .join("");
             }
           } else {
-            primaryDownload.href = latest.html_url || FALLBACK_URL;
-            primaryMeta.textContent = `Release ${latest.tag_name} · ${formatDate(latest.published_at)}`;
+            primaryDownload.href = FALLBACK_URL;
+            primaryMeta.textContent = `app-prod-universal-release.apk · ${latest.tag_name}`;
           }
         })
         .catch(() => {
