@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KS Music — Download Android APK</title>
-  <meta name="description" content="Download KS Music APK for Android. Ad-free Hi-Res music streaming, word-synced lyrics, offline downloads, and bit-perfect USB DAC audio." />
+  <meta name="description"
+    content="Download KS Music APK for Android. Ad-free Hi-Res music streaming, word-synced lyrics, offline downloads, and bit-perfect USB DAC audio." />
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <style>
     :root {
@@ -139,7 +141,7 @@
       align-items: center;
     }
 
-    .hero-stage > * {
+    .hero-stage>* {
       min-width: 0;
     }
 
@@ -201,14 +203,34 @@
       animation: eq-pulse 1.1s ease-in-out infinite alternate;
     }
 
-    .eq-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
-    .eq-bars span:nth-child(2) { height: 13px; animation-delay: 0.25s; }
-    .eq-bars span:nth-child(3) { height: 8px; animation-delay: 0.45s; }
-    .eq-bars span:nth-child(4) { height: 11px; animation-delay: 0.15s; }
+    .eq-bars span:nth-child(1) {
+      height: 6px;
+      animation-delay: 0s;
+    }
+
+    .eq-bars span:nth-child(2) {
+      height: 13px;
+      animation-delay: 0.25s;
+    }
+
+    .eq-bars span:nth-child(3) {
+      height: 8px;
+      animation-delay: 0.45s;
+    }
+
+    .eq-bars span:nth-child(4) {
+      height: 11px;
+      animation-delay: 0.15s;
+    }
 
     @keyframes eq-pulse {
-      from { transform: scaleY(0.45); }
-      to { transform: scaleY(1); }
+      from {
+        transform: scaleY(0.45);
+      }
+
+      to {
+        transform: scaleY(1);
+      }
     }
 
     h1 {
@@ -351,6 +373,27 @@
       text-align: center;
       font-size: 0.78rem;
       color: var(--ink-muted);
+    }
+
+    .download-feedback {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      text-align: center;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--ink-muted);
+    }
+
+    .download-feedback[data-state="success"] {
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .download-feedback[data-state="error"] {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
     }
 
     .primary-meta {
@@ -571,18 +614,23 @@
       .hero-stage {
         grid-template-columns: 1fr;
       }
+
       .feature-glass-ledger {
         grid-template-columns: 1fr;
       }
+
       .feature-row:nth-child(even) {
         border-left: none;
       }
+
       .feature-row:nth-last-child(-n+2) {
         border-bottom: 1px solid var(--glass-border);
       }
+
       .feature-row:last-child {
         border-bottom: none;
       }
+
       .guide-strip {
         grid-template-columns: 1fr;
       }
@@ -604,34 +652,43 @@
       .nav-links {
         display: none;
       }
+
       .nav-mobile-cta {
         display: inline-flex;
         align-items: center;
       }
+
       main {
         padding: 24px 0 48px;
       }
+
       .hero-stage {
         gap: 24px;
       }
+
       .logo-glass {
         width: 68px;
         height: 68px;
         border-radius: 18px;
       }
+
       .logo-glass img {
         border-radius: 12px;
       }
+
       h1 {
         font-size: clamp(1.85rem, 7.5vw, 2.4rem);
       }
+
       .hero-lead {
         font-size: 0.96rem;
         margin-bottom: 18px;
       }
+
       .glass-panel {
         padding: 18px;
       }
+
       .primary-cta {
         padding: 14px 16px;
         font-size: 0.96rem;
@@ -645,18 +702,22 @@
       .mobile-hint {
         display: block;
       }
+
       .feature-row {
         padding: 16px;
       }
+
       .guide-step {
         padding: 16px;
       }
+
       .section-block {
         margin-top: 44px;
       }
     }
   </style>
 </head>
+
 <body>
   <div class="stage-backdrop" aria-hidden="true"></div>
 
@@ -671,7 +732,9 @@
         <a href="#features">Sound &amp; Features</a>
         <a href="#install">How to Install</a>
       </nav>
-      <a class="nav-mobile-cta" href="https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk">Get APK</a>
+      <a class="nav-mobile-cta"
+        href="https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk">Get
+        APK</a>
     </div>
   </header>
 
@@ -692,7 +755,8 @@
 
         <h1 id="hero-title">Feel every note in pure lossless audio.</h1>
         <p class="hero-lead">
-          KS Music brings ad-free streaming, word-synced lyrics, offline downloads, and bit-perfect USB DAC playback together in one sleek Android player.
+          KS Music brings ad-free streaming, word-synced lyrics, offline downloads, and bit-perfect USB DAC playback
+          together in one sleek Android player.
         </p>
 
         <div class="audio-specs">
@@ -726,6 +790,7 @@
         </div>
 
         <p class="primary-meta" id="primary-meta">app-prod-universal-release.apk &middot; 88.1 MB &middot; v1.0</p>
+        <p class="download-feedback" id="download-feedback" role="status" aria-live="polite" hidden></p>
         <p class="mobile-hint">On Android: if it opens in the GitHub app, tap &amp; hold the button and choose <strong>Download link</strong>, or open in Chrome.</p>
 
         <div class="variant-list" id="variant-list" hidden></div>
@@ -744,7 +809,8 @@
       <div class="feature-glass-ledger">
         <article class="feature-row">
           <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 18V5l12-2v13" />
               <circle cx="6" cy="18" r="3" />
               <circle cx="18" cy="16" r="3" />
@@ -752,13 +818,15 @@
           </div>
           <div>
             <h3>Hi-Res &amp; Bit-Perfect USB DAC</h3>
-            <p>Stream lossless FLAC/ALAC tracks and route audio straight to your USB DAC at native sample rate and bit depth.</p>
+            <p>Stream lossless FLAC/ALAC tracks and route audio straight to your USB DAC at native sample rate and bit
+              depth.</p>
           </div>
         </article>
 
         <article class="feature-row">
           <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 6h16" />
               <path d="M4 12h12" />
               <path d="M4 18h8" />
@@ -772,7 +840,8 @@
 
         <article class="feature-row">
           <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3v12" />
               <path d="m7 10 5 5 5-5" />
               <path d="M4 19h16" />
@@ -780,13 +849,15 @@
           </div>
           <div>
             <h3>Offline &amp; Local Library</h3>
-            <p>Save albums and playlists for offline listening with embedded cover art and metadata, plus local audio playback.</p>
+            <p>Save albums and playlists for offline listening with embedded cover art and metadata, plus local audio
+              playback.</p>
           </div>
         </article>
 
         <article class="feature-row">
           <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 3h5v5" />
               <path d="M4 20 21 3" />
               <path d="M21 16v5h-5" />
@@ -796,13 +867,15 @@
           </div>
           <div>
             <h3>Automix &amp; True Crossfade</h3>
-            <p>Gapless playback with adjustable 0–12s crossfade, DJ-style beat-matched transitions, and a sleep timer.</p>
+            <p>Gapless playback with adjustable 0–12s crossfade, DJ-style beat-matched transitions, and a sleep timer.
+            </p>
           </div>
         </article>
 
         <article class="feature-row">
           <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9" />
               <circle cx="12" cy="12" r="3" />
             </svg>
@@ -815,14 +888,17 @@
 
         <article class="feature-row">
           <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+              <path
+                d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
             </svg>
           </div>
           <div>
             <h3>Zero Ads, All Music</h3>
-            <p>Listen to tracks, mixes, and playlists without interruptions, with optional account sync and scrobbling.</p>
+            <p>Listen to tracks, mixes, and playlists without interruptions, with optional account sync and scrobbling.
+            </p>
           </div>
         </article>
       </div>
@@ -834,27 +910,32 @@
       <div class="guide-strip">
         <article class="guide-step">
           <h3>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12" />
               <path d="m7 10 5 5 5-5" />
               <path d="M4 19h16" />
             </svg>
             Download APK
           </h3>
-          <p>Tap <strong>Download KS Music APK</strong> above. If variants appear, pick <code>arm64-v8a</code> for modern phones.</p>
+          <p>Tap <strong>Download KS Music APK</strong> above. If variants appear, pick <code>arm64-v8a</code> for
+            modern phones.</p>
         </article>
         <article class="guide-step">
           <h3>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
             Allow Unknown Apps
           </h3>
-          <p>Open the downloaded <code>.apk</code> file and allow <strong>Install unknown apps</strong> when Android asks.</p>
+          <p>Open the downloaded <code>.apk</code> file and allow <strong>Install unknown apps</strong> when Android
+            asks.</p>
         </article>
         <article class="guide-step">
           <h3>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="6 3 20 12 6 21 6 3" />
             </svg>
             Press Play
@@ -872,20 +953,46 @@
 
   <script>
     (function () {
+      // Optional: set your deployed Cloudflare Worker URL (from cloudflare-worker.js)
+      // e.g. "https://ks-music-apk.yourname.workers.dev" to bypass Android GitHub App Links.
+      const DIRECT_PROXY_URL = "";
+
       const API_URL = "https://api.github.com/repos/Vijay-KS-CDR/KS-Music/releases?per_page=5";
-      const FALLBACK_URL = "https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk";
+      const DIRECT_APK_URL = "https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk";
+
+      const params = new URLSearchParams(window.location.search);
+      const activeProxy = (params.get("proxy") || DIRECT_PROXY_URL).trim().replace(/\/+$/, "");
 
       const statusPill = document.getElementById("status-pill");
       const releaseName = document.getElementById("release-name");
       const releaseTag = document.getElementById("release-tag");
       const primaryDownload = document.getElementById("primary-download");
+      const mobileHeaderCta = document.querySelector(".nav-mobile-cta");
       const primaryLabel = document.getElementById("primary-cta-label");
       const primaryMeta = document.getElementById("primary-meta");
+      const downloadFeedback = document.getElementById("download-feedback");
       const copyUrlBtn = document.getElementById("copy-url-btn");
+
+      function setFeedback(message, state) {
+        downloadFeedback.textContent = message;
+        downloadFeedback.dataset.state = state || "loading";
+        downloadFeedback.hidden = !message;
+      }
+
+      function applyDirectUrl(githubUrl) {
+        const finalUrl = activeProxy || githubUrl || DIRECT_APK_URL;
+        primaryDownload.href = finalUrl;
+        if (mobileHeaderCta) mobileHeaderCta.href = finalUrl;
+        return finalUrl;
+      }
+
+      applyDirectUrl(DIRECT_APK_URL);
+      setFeedback("Checking latest release details…", "loading");
 
       primaryDownload.addEventListener("click", () => {
         const orig = primaryLabel.textContent;
         primaryLabel.textContent = "Starting download…";
+        setFeedback("Download initiated — check your browser downloads or notification bar.", "success");
         setTimeout(() => {
           primaryLabel.textContent = orig;
         }, 2200);
@@ -894,9 +1001,12 @@
       copyUrlBtn.addEventListener("click", () => {
         navigator.clipboard.writeText(primaryDownload.href).then(() => {
           copyUrlBtn.textContent = "Copied";
+          setFeedback("Direct APK link copied to clipboard.", "success");
           setTimeout(() => {
             copyUrlBtn.textContent = "Copy Link";
           }, 1600);
+        }).catch(() => {
+          setFeedback("Could not copy automatically — long-press the download button to copy.", "error");
         });
       });
       const variantList = document.getElementById("variant-list");
@@ -937,10 +1047,11 @@
         })
         .then((releases) => {
           if (!Array.isArray(releases) || releases.length === 0) {
-            statusPill.textContent = "Android App";
-            releaseTag.textContent = "Coming Soon";
-            primaryDownload.href = FALLBACK_URL;
-            primaryMeta.textContent = "First APK release will appear here automatically once published.";
+            statusPill.textContent = "v1.0 Ready";
+            releaseTag.textContent = "v1.0";
+            applyDirectUrl(DIRECT_APK_URL);
+            primaryMeta.textContent = "app-prod-universal-release.apk · 88.1 MB · v1.0";
+            setFeedback("", "");
             return;
           }
 
@@ -960,9 +1071,10 @@
 
           if (apks.length > 0) {
             const mainApk = pickPrimaryApk(apks);
-            primaryDownload.href = mainApk.browser_download_url;
+            applyDirectUrl(mainApk.browser_download_url);
             primaryLabel.textContent = "Download KS Music APK";
             primaryMeta.textContent = `${mainApk.name} · ${formatBytes(mainApk.size)} · ${mainApk.download_count.toLocaleString()} downloads · ${formatDate(latest.published_at)}`;
+            setFeedback("", "");
 
             if (apks.length > 1) {
               variantList.hidden = false;
@@ -981,15 +1093,18 @@
                 .join("");
             }
           } else {
-            primaryDownload.href = FALLBACK_URL;
+            applyDirectUrl(DIRECT_APK_URL);
             primaryMeta.textContent = `app-prod-universal-release.apk · ${latest.tag_name}`;
+            setFeedback("", "");
           }
         })
         .catch(() => {
-          primaryDownload.href = FALLBACK_URL;
-          primaryMeta.textContent = "Tap above to download the latest KS Music APK.";
+          applyDirectUrl(DIRECT_APK_URL);
+          primaryMeta.textContent = "app-prod-universal-release.apk · 88.1 MB · v1.0";
+          setFeedback("Live release metadata unavailable; direct v1.0 APK link is ready.", "error");
         });
     })();
   </script>
 </body>
+
 </html>
