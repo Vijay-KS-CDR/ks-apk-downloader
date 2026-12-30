@@ -8,19 +8,20 @@
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <style>
     :root {
-      --bg: #0b0a0e;
-      --surface: #141219;
-      --surface-2: #1d1a24;
-      --ink: #f5f2eb;
-      --ink-muted: #a39eab;
-      --border: #2b2735;
-      --border-strong: #413b50;
+      --bg: #09080d;
+      --glass: rgba(24, 21, 32, 0.56);
+      --glass-strong: rgba(30, 26, 40, 0.72);
+      --glass-subtle: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: rgba(255, 255, 255, 0.22);
+      --ink: #f5f3ef;
+      --ink-muted: #b8b3c2;
       --accent: #c92432;
       --accent-hover: #ad1b27;
       --accent-ink: #ffffff;
       --amber: #f4a261;
       --ok: #34d399;
-      --radius: 14px;
+      --radius: 20px;
       --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     }
@@ -46,21 +47,37 @@
       color: var(--ink);
       line-height: 1.55;
       min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Ambient acoustic backdrop behind frosted glass */
+    .stage-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(52% 45% at 15% 15%, rgba(201, 36, 50, 0.28), transparent 68%),
+        radial-gradient(48% 42% at 85% 22%, rgba(124, 58, 237, 0.22), transparent 66%),
+        radial-gradient(50% 45% at 55% 88%, rgba(244, 162, 97, 0.14), transparent 70%);
+      filter: blur(48px);
+    }
+
     .container {
-      width: min(1020px, 92%);
+      width: min(1040px, 92%);
       margin: 0 auto;
     }
 
-    /* Header */
+    /* Frosted Sticky Header */
     header {
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
       position: sticky;
       top: 0;
       z-index: 20;
+      background: rgba(12, 10, 18, 0.62);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .nav {
@@ -83,11 +100,11 @@
     }
 
     .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       object-fit: cover;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--glass-highlight);
     }
 
     .nav-links {
@@ -110,7 +127,7 @@
       outline: none;
     }
 
-    /* Music Stage Hero */
+    /* Hero Stage */
     main {
       padding: 52px 0 72px;
     }
@@ -129,52 +146,46 @@
       margin-bottom: 24px;
     }
 
-    .vinyl-frame {
-      position: relative;
-      width: 84px;
-      height: 84px;
+    .logo-glass {
+      width: 88px;
+      height: 88px;
+      padding: 6px;
+      border-radius: 22px;
+      background: var(--glass);
+      border: 1px solid var(--glass-highlight);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
       flex-shrink: 0;
     }
 
-    .vinyl-disc {
-      position: absolute;
-      inset: 4px -14px 4px 18px;
-      border-radius: 50%;
-      background: #17141e;
-      border: 1px solid var(--border-strong);
-      box-shadow: inset 0 0 0 8px #110f17, inset 0 0 0 9px #262131, inset 0 0 0 18px #110f17;
-      z-index: 0;
-    }
-
-    .album-cover {
-      position: relative;
-      z-index: 1;
-      width: 84px;
-      height: 84px;
+    .logo-glass img {
+      width: 100%;
+      height: 100%;
       border-radius: 16px;
       object-fit: cover;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      display: block;
     }
 
     .eq-pill {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--ink);
-      margin-left: 10px;
     }
 
     .eq-bars {
       display: inline-flex;
       align-items: flex-end;
-      gap: 2px;
+      gap: 2.5px;
       height: 13px;
     }
 
@@ -196,19 +207,19 @@
     }
 
     h1 {
-      font-size: clamp(2.3rem, 4.8vw, 3.45rem);
+      font-size: clamp(2.3rem, 4.8vw, 3.4rem);
       font-weight: 800;
       letter-spacing: -0.035em;
-      line-height: 1.05;
+      line-height: 1.06;
       color: var(--ink);
       margin-bottom: 16px;
     }
 
     .hero-lead {
       color: var(--ink-muted);
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       max-width: 48ch;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .audio-specs {
@@ -220,20 +231,24 @@
     .audio-chip {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      padding: 5px 11px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--amber);
     }
 
-    /* Direct Download Card */
-    .download-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    /* Frosted Glass Download Panel */
+    .glass-panel {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-highlight);
       border-radius: var(--radius);
       padding: 26px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .box-top {
@@ -243,7 +258,7 @@
       gap: 12px;
       padding-bottom: 16px;
       margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .box-title {
@@ -257,9 +272,9 @@
       font-size: 0.8rem;
       font-weight: 600;
       padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
@@ -271,14 +286,15 @@
       gap: 10px;
       width: 100%;
       padding: 15px 22px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--accent);
       color: var(--accent-ink);
       font-size: 1rem;
       font-weight: 700;
       text-decoration: none;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       transition: background 0.15s ease, transform 0.12s ease;
     }
 
@@ -296,7 +312,7 @@
     }
 
     .primary-meta {
-      margin-top: 10px;
+      margin-top: 12px;
       text-align: center;
       font-size: 0.84rem;
       color: var(--ink-muted);
@@ -308,7 +324,7 @@
       gap: 8px;
       margin-top: 18px;
       padding-top: 16px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--glass-border);
     }
 
     .variant-row {
@@ -316,10 +332,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border);
     }
 
     .variant-name {
@@ -336,10 +352,10 @@
     }
 
     .variant-btn {
-      padding: 7px 13px;
-      border-radius: 7px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--glass-highlight);
       color: var(--ink);
       font-size: 0.82rem;
       font-weight: 600;
@@ -349,7 +365,7 @@
     }
 
     .variant-btn:hover {
-      background: #272330;
+      background: rgba(255, 255, 255, 0.18);
     }
 
     .notes-wrap {
@@ -376,12 +392,12 @@
       display: none;
       margin-top: 12px;
       padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(8, 7, 12, 0.55);
+      border: 1px solid var(--glass-border);
       font-family: var(--font-mono);
       font-size: 0.8rem;
-      color: #d6d2dc;
+      color: #dedae6;
       white-space: pre-wrap;
       max-height: 200px;
       overflow-y: auto;
@@ -391,7 +407,7 @@
       display: block;
     }
 
-    /* Music Experience Ledger */
+    /* Frosted Feature Ledger */
     .section-block {
       margin-top: 68px;
     }
@@ -410,25 +426,27 @@
       max-width: 62ch;
     }
 
-    .feature-ledger {
+    .feature-glass-ledger {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      overflow: hidden;
     }
 
     .feature-row {
       display: flex;
       gap: 14px;
       align-items: flex-start;
-      padding: 20px 20px 20px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 22px;
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .feature-row:nth-child(even) {
-      padding-left: 24px;
-      padding-right: 0;
-      border-left: 1px solid var(--border);
+      border-left: 1px solid var(--glass-border);
     }
 
     .feature-row:nth-last-child(-n+2) {
@@ -436,11 +454,11 @@
     }
 
     .feature-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-highlight);
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -458,7 +476,7 @@
       color: var(--ink-muted);
     }
 
-    /* Install Steps */
+    /* Frosted Install Steps */
     .guide-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -466,10 +484,12 @@
     }
 
     .guide-step {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
 
     .guide-step h3 {
@@ -494,7 +514,7 @@
 
     footer {
       margin-top: 64px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--glass-border);
       padding: 24px 0 36px;
       color: var(--ink-muted);
       font-size: 0.85rem;
@@ -508,15 +528,14 @@
       .hero-stage {
         grid-template-columns: 1fr;
       }
-      .feature-ledger {
+      .feature-glass-ledger {
         grid-template-columns: 1fr;
       }
       .feature-row:nth-child(even) {
-        padding-left: 0;
         border-left: none;
       }
       .feature-row:nth-last-child(-n+2) {
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--glass-border);
       }
       .feature-row:last-child {
         border-bottom: none;
@@ -533,17 +552,19 @@
       main {
         padding-top: 30px;
       }
-      .download-box {
+      .glass-panel {
         padding: 20px;
       }
     }
   </style>
 </head>
 <body>
+  <div class="stage-backdrop" aria-hidden="true"></div>
+
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <img src="assets/logo.png" alt="KS Music emblem" />
+        <img src="assets/logo.png" alt="KS Music logo" />
         <span>KS Music</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -558,9 +579,8 @@
     <section id="download" class="hero-stage" aria-labelledby="hero-title">
       <div>
         <div class="album-lockup">
-          <div class="vinyl-frame" aria-hidden="true">
-            <div class="vinyl-disc"></div>
-            <img src="assets/logo.png" alt="" class="album-cover" />
+          <div class="logo-glass">
+            <img src="assets/logo.png" alt="KS Music app icon" />
           </div>
           <div class="eq-pill" role="status" aria-live="polite">
             <span class="eq-bars" aria-hidden="true">
@@ -583,7 +603,7 @@
         </div>
       </div>
 
-      <div class="download-box">
+      <div class="glass-panel">
         <div class="box-top">
           <h2 class="box-title" id="release-name">KS Music for Android</h2>
           <span class="version-badge" id="release-tag">Latest</span>
@@ -615,9 +635,9 @@
 
     <section class="section-block" id="features">
       <h2 class="section-heading">Crafted for music lovers</h2>
-      <p class="section-lead">Studio-grade playback controls, dynamic album visuals, and zero interruptions.</p>
+      <p class="section-lead">Studio-grade playback controls, frosted-glass visuals, and zero interruptions.</p>
 
-      <div class="feature-ledger">
+      <div class="feature-glass-ledger">
         <article class="feature-row">
           <div class="feature-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
