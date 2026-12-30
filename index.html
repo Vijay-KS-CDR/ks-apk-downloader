@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KS Music — Download APK for Android</title>
+  <meta name="description" content="Download the latest KS Music APK for Android. Aesthetic YouTube Music & Hi-Res lossless audio client with word-synced lyrics, offline downloads, and bit-perfect USB DAC output." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg: #08080c;
+      --surface: rgba(255, 255, 255, 0.05);
+      --surface-hover: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --accent: #fa2d48;
+      --accent-2: #ff6b81;
+      --accent-glow: rgba(250, 45, 72, 0.35);
+      --success: #34d399;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background mesh */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 45% at 18% 10%, rgba(250, 45, 72, 0.22), transparent 65%),
+        radial-gradient(50% 40% at 85% 20%, rgba(124, 58, 237, 0.18), transparent 65%),
+        radial-gradient(55% 45% at 50% 92%, rgba(236, 72, 153, 0.12), transparent 70%);
+      filter: blur(40px);
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(8, 8, 12, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+
+    .hero-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      object-fit: cover;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px var(--accent-glow);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 10%, #ffb3c0 55%, #fa2d48 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p.subtitle {
+      max-width: 620px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    /* Download Card */
+    .download-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: left;
+    }
+
+    .release-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .release-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(250, 45, 72, 0.18);
+      color: #ff8093;
+      border: 1px solid rgba(250, 45, 72, 0.35);
+    }
+
+    .release-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .asset-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .asset-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .asset-item:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .asset-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .asset-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+      word-break: break-all;
+    }
+
+    .asset-stats {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #e11d48);
+      color: #fff;
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(250, 45, 72, 0.48);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .notes-toggle {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .notes-toggle:hover {
+      color: var(--text);
+    }
+
+    .release-notes {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: #d4d4d8;
+      white-space: pre-wrap;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .release-notes.open {
+      display: block;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 34px;
+      font-size: 0.98rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(250, 45, 72, 0.14);
+      border: 1px solid rgba(250, 45, 72, 0.28);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ff8093;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    /* Past Releases */
+    .history-list {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .history-item a {
+      color: #ff8093;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .history-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 48px;
+      }
+      .download-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="KS Music Logo" />
+        <span>KS Music</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#download">Download</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install Guide</a>
+        <a href="#releases">Releases</a>
+        <a href="https://github.com/Vijay-KS-CDR/KS-Music" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="download">
+      <img src="assets/logo.png" alt="KS Music App Icon" class="hero-logo" />
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span id="status-pill">Fetching latest release from GitHub…</span>
+      </div>
+      <h1><span class="gradient-text">KS Music</span> for Android</h1>
+      <p class="subtitle">
+        Aesthetic, ad-free YouTube Music &amp; Hi-Res lossless audio client with word-synced lyrics, offline downloads, and bit-perfect USB DAC output.
+      </p>
+
+      <div class="download-card">
+        <div class="release-header">
+          <div class="release-title">
+            <span id="release-name">Latest Release</span>
+            <span class="tag-badge" id="release-tag">checking…</span>
+          </div>
+          <div class="release-meta" id="release-date"></div>
+        </div>
+
+        <div class="asset-list" id="asset-list">
+          <div class="asset-item">
+            <div class="asset-info">
+              <span class="asset-name">Loading APK packages…</span>
+              <span class="asset-stats">Connecting to GitHub Releases</span>
+            </div>
+            <a class="btn btn-primary" href="https://github.com/Vijay-KS-CDR/KS-Music/releases/latest" target="_blank" rel="noopener noreferrer">
+              Open Releases
+            </a>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="notes-toggle" id="notes-toggle" type="button" hidden>View Release Notes</button>
+          <a class="btn btn-secondary" href="https://github.com/Vijay-KS-CDR/KS-Music/releases" target="_blank" rel="noopener noreferrer">
+            All Releases on GitHub
+          </a>
+        </div>
+
+        <pre class="release-notes" id="release-notes"></pre>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Why KS Music</h2>
+      <p class="section-subtitle">Built for high-fidelity listening and a clean, distraction-free experience.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon">🎵</div>
+          <h3>Hi-Res &amp; Bit-Perfect DAC</h3>
+          <p>Stream FLAC/ALAC via pluggable sources or output bit-perfect audio directly to a USB DAC at native sample rate and bit depth.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">✨</div>
+          <h3>Frosted-Glass UI</h3>
+          <p>Dynamic artwork-driven Material 3 theming, translucent bars, and animated album canvas on the now-playing screen.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">📝</div>
+          <h3>Word-Synced Lyrics</h3>
+          <p>Real-time word and syllable-level lyrics from multiple providers with smooth Apple Music-style animations.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">📥</div>
+          <h3>Offline &amp; Local Library</h3>
+          <p>Save tracks offline with embedded metadata tags or play your local audio collection seamlessly.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🎛️</div>
+          <h3>Automix &amp; Crossfade</h3>
+          <p>Gapless playback, adjustable 0–12s crossfade, playback speed control, sleep timer, and system equalizer support.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🔗</div>
+          <h3>Connected Ecosystem</h3>
+          <p>Optional Google sign-in, Spotify playlist playback, Discord Rich Presence, and Last.fm / ListenBrainz scrobbling.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 class="section-title">How to Install</h2>
+      <p class="section-subtitle">Three quick steps to sideload KS Music on your Android device.</p>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">Step 01</div>
+          <h3>Download the APK</h3>
+          <p>Tap the APK download button above (pick <code>arm64-v8a</code> for most modern Android phones, or <code>universal</code> if unsure).</p>
+        </div>
+        <div class="card">
+          <div class="step-num">Step 02</div>
+          <h3>Allow Unknown Apps</h3>
+          <p>Open the downloaded file. If prompted, enable <strong>Install unknown apps</strong> for your browser or file manager.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">Step 03</div>
+          <h3>Install &amp; Listen</h3>
+          <p>Confirm the installation, open KS Music, and optionally sign in with your Google account to sync your library.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="releases">
+      <h2 class="section-title">Recent Versions</h2>
+      <p class="section-subtitle">Direct links to recent builds from the official repository.</p>
+      <div class="history-list" id="history-list">
+        <div class="history-item">
+          <span>Loading version history…</span>
+          <a href="https://github.com/Vijay-KS-CDR/KS-Music/releases" target="_blank" rel="noopener noreferrer">Browse GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        KS Music is free, open-source software under GPLv3. &middot;
+        <a href="https://github.com/Vijay-KS-CDR/KS-Music" target="_blank" rel="noopener noreferrer">Source Code</a> &middot;
+        <a href="https://github.com/Vijay-KS-CDR/KS-Music/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      </p>
+      <p style="margin-top: 6px;">Not affiliated with or endorsed by Google LLC or YouTube Music.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const OWNER = "Vijay-KS-CDR";
+      const REPO = "KS-Music";
+      const API_URL = `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=6`;
+      const RELEASES_PAGE = `https://github.com/${OWNER}/${REPO}/releases`;
+
+      const statusPill = document.getElementById("status-pill");
+      const releaseName = document.getElementById("release-name");
+      const releaseTag = document.getElementById("release-tag");
+      const releaseDate = document.getElementById("release-date");
+      const assetList = document.getElementById("asset-list");
+      const notesToggle = document.getElementById("notes-toggle");
+      const releaseNotes = document.getElementById("release-notes");
+      const historyList = document.getElementById("history-list");
+
+      function formatBytes(bytes) {
+        if (!bytes) return "";
+        const mb = bytes / (1024 * 1024);
+        return `${mb.toFixed(1)} MB`;
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "";
+        return new Date(iso).toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        });
+      }
+
+      function renderFallback(message) {
+        statusPill.textContent = message;
+        releaseTag.textContent = "GitHub";
+        assetList.innerHTML = `
+          <div class="asset-item">
+            <div class="asset-info">
+              <span class="asset-name">KS Music Android APK</span>
+              <span class="asset-stats">${message}</span>
+            </div>
+            <a class="btn btn-primary" href="${RELEASES_PAGE}/latest" target="_blank" rel="noopener noreferrer">
+              Download on GitHub
+            </a>
+          </div>
+        `;
+        historyList.innerHTML = `
+          <div class="history-item">
+            <span>View all published releases on GitHub</span>
+            <a href="${RELEASES_PAGE}" target="_blank" rel="noopener noreferrer">Open Releases &rarr;</a>
+          </div>
+        `;
+      }
+
+      notesToggle.addEventListener("click", () => {
+        const open = releaseNotes.classList.toggle("open");
+        notesToggle.textContent = open ? "Hide Release Notes" : "View Release Notes";
+      });
+
+      fetch(API_URL)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((releases) => {
+          if (!Array.isArray(releases) || releases.length === 0) {
+            renderFallback("No APK releases published yet");
+            return;
+          }
+
+          const latest = releases.find((r) => !r.draft) || releases[0];
+          const apks = (latest.assets || []).filter((a) =>
+            a.name.toLowerCase().endsWith(".apk")
+          );
+
+          statusPill.textContent = `Latest: ${latest.tag_name}`;
+          releaseName.textContent = latest.name || latest.tag_name;
+          releaseTag.textContent = latest.prerelease ? `${latest.tag_name} (Pre-release)` : latest.tag_name;
+          releaseDate.textContent = latest.published_at
+            ? `Released ${formatDate(latest.published_at)}`
+            : "";
+
+          if (latest.body && latest.body.trim()) {
+            releaseNotes.textContent = latest.body.trim();
+            notesToggle.hidden = false;
+          }
+
+          if (apks.length > 0) {
+            assetList.innerHTML = apks
+              .map(
+                (apk) => `
+                <div class="asset-item">
+                  <div class="asset-info">
+                    <span class="asset-name">${apk.name}</span>
+                    <span class="asset-stats">${formatBytes(apk.size)} &middot; ${apk.download_count.toLocaleString()} downloads</span>
+                  </div>
+                  <a class="btn btn-primary" href="${apk.browser_download_url}">
+                    Download APK
+                  </a>
+                </div>
+              `
+              )
+              .join("");
+          } else {
+            assetList.innerHTML = `
+              <div class="asset-item">
+                <div class="asset-info">
+                  <span class="asset-name">No .apk attached to ${latest.tag_name}</span>
+                  <span class="asset-stats">Check the release page on GitHub</span>
+                </div>
+                <a class="btn btn-primary" href="${latest.html_url}" target="_blank" rel="noopener noreferrer">
+                  View Release
+                </a>
+              </div>
+            `;
+          }
+
+          historyList.innerHTML = releases
+            .filter((r) => !r.draft)
+            .map((r) => {
+              const firstApk = (r.assets || []).find((a) =>
+                a.name.toLowerCase().endsWith(".apk")
+              );
+              const href = firstApk ? firstApk.browser_download_url : r.html_url;
+              const label = firstApk ? "Download APK" : "View Release";
+              return `
+                <div class="history-item">
+                  <div>
+                    <strong>${r.name || r.tag_name}</strong>
+                    <span class="release-meta"> &middot; ${r.tag_name} &middot; ${formatDate(r.published_at)}</span>
+                  </div>
+                  <a href="${href}" target="_blank" rel="noopener noreferrer">${label} &rarr;</a>
+                </div>
+              `;
+            })
+            .join("");
+        })
+        .catch(() => {
+          renderFallback("Could not load releases automatically");
+        });
+    })();
+  </script>
+</body>
+</html>
