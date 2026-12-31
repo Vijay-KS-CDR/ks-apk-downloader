@@ -610,6 +610,16 @@
       gap: 12px;
     }
 
+    footer a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    footer a:hover {
+      opacity: 0.85;
+    }
+
     @media (max-width: 860px) {
       .hero-stage {
         grid-template-columns: 1fr;
@@ -693,12 +703,15 @@
         padding: 14px 16px;
         font-size: 0.96rem;
       }
+
       .cta-row {
         flex-direction: column;
       }
+
       .copy-url-btn {
         padding: 11px 16px;
       }
+
       .mobile-hint {
         display: block;
       }
@@ -774,12 +787,10 @@
         </div>
 
         <div class="cta-row">
-          <a
-            id="primary-download"
-            class="primary-cta"
-            href="https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <a id="primary-download" class="primary-cta"
+            href="https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12" />
               <path d="m7 10 5 5 5-5" />
               <path d="M4 19h16" />
@@ -791,7 +802,9 @@
 
         <p class="primary-meta" id="primary-meta">app-prod-universal-release.apk &middot; 88.1 MB &middot; v1.0</p>
         <p class="download-feedback" id="download-feedback" role="status" aria-live="polite" hidden></p>
-        <p class="mobile-hint">On Android: if it opens in the GitHub app, tap &amp; hold the button and choose <strong>Download link</strong>, or open in Chrome.</p>
+        <p class="mobile-hint">On Android: if it opens in the GitHub app, tap &amp; hold the button and choose
+          <strong>Download link</strong>, or open in Chrome.
+        </p>
 
         <div class="variant-list" id="variant-list" hidden></div>
 
@@ -947,7 +960,7 @@
 
     <footer>
       <span>KS Music &middot; Android APK Downloader</span>
-      <span>Built for uninterrupted listening</span>
+      <span>Developed by <a href="https://github.com/Vijay-KS-CDR" target="_blank" rel="noopener noreferrer">Vijay</a></span>
     </footer>
   </main>
 
