@@ -295,7 +295,15 @@
       letter-spacing: -0.02em;
     }
 
-    .version-badge {
+    .box-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .version-badge,
+    .download-count-badge {
       font-family: var(--font-mono);
       font-size: 0.8rem;
       font-weight: 600;
@@ -305,6 +313,14 @@
       border: 1px solid var(--glass-border);
       color: var(--ink);
       font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .download-count-badge {
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.35);
     }
 
     .primary-cta {
@@ -783,7 +799,10 @@
       <div class="glass-panel">
         <div class="box-top">
           <h2 class="box-title" id="release-name">KS Music for Android</h2>
-          <span class="version-badge" id="release-tag">Latest</span>
+          <div class="box-badges">
+            <span class="download-count-badge" id="download-count-badge" hidden></span>
+            <span class="version-badge" id="release-tag">Latest</span>
+          </div>
         </div>
 
         <div class="cta-row">
@@ -979,6 +998,8 @@
       const statusPill = document.getElementById("status-pill");
       const releaseName = document.getElementById("release-name");
       const releaseTag = document.getElementById("release-tag");
+      const downloadCountBadge = document.getElementById("download-count-badge");
+      let totalDownloadsCount = 0;
       const primaryDownload = document.getElementById("primary-download");
       const mobileHeaderCta = document.querySelector(".nav-mobile-cta");
       const primaryLabel = document.getElementById("primary-cta-label");
@@ -1002,7 +1023,17 @@
       applyDirectUrl(DIRECT_APK_URL);
       setFeedback("Checking latest release details…", "loading");
 
+      function renderDownloadCount(count) {
+        if (!downloadCountBadge) return;
+        downloadCountBadge.textContent = `${count.toLocaleString()} ${count === 1 ? "download" : "downloads"}`;
+        downloadCountBadge.hidden = false;
+      }
+
       primaryDownload.addEventListener("click", () => {
+        if (!downloadCountBadge.hidden) {
+          totalDownloadsCount += 1;
+          renderDownloadCount(totalDownloadsCount);
+        }
         const orig = primaryLabel.textContent;
         primaryLabel.textContent = "Starting download…";
         setFeedback("Download initiated — check your browser downloads or notification bar.", "success");
@@ -1072,6 +1103,16 @@
           const apks = (latest.assets || []).filter((a) =>
             a.name.toLowerCase().endsWith(".apk")
           );
+
+          totalDownloadsCount = releases
+            .filter((r) => !r.draft)
+            .reduce((sum, r) => {
+              const apkSum = (r.assets || [])
+                .filter((a) => a.name.toLowerCase().endsWith(".apk"))
+                .reduce((s, a) => s + (a.download_count || 0), 0);
+              return sum + apkSum;
+            }, 0);
+          renderDownloadCount(totalDownloadsCount);
 
           statusPill.textContent = `v${latest.tag_name.replace(/^v/i, "")} Ready`;
           releaseName.textContent = latest.name || `KS Music ${latest.tag_name}`;
