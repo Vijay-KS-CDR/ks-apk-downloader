@@ -7,28 +7,43 @@
   <title>KS Music — Download Android APK</title>
   <meta name="description"
     content="Download KS Music APK for Android. Ad-free Hi-Res music streaming, word-synced lyrics, offline downloads, and bit-perfect USB DAC audio." />
+  <meta name="theme-color" content="#08070b" />
   <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
-      --bg: #09080d;
-      --glass: rgba(24, 21, 32, 0.56);
-      --glass-strong: rgba(30, 26, 40, 0.72);
-      --glass-subtle: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-highlight: rgba(255, 255, 255, 0.22);
-      --ink: #f5f3ef;
-      --ink-muted: #b8b3c2;
+      --bg: #08070b;
+      --surface: rgba(20, 18, 28, 0.72);
+      --surface-elevated: rgba(26, 23, 36, 0.84);
+      --surface-subtle: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --ink: #f6f4f0;
+      --ink-muted: #b8b3c5;
       --accent: #c92432;
-      --accent-hover: #ad1b27;
+      --accent-hover: #b01c29;
       --accent-ink: #ffffff;
       --amber: #f4a261;
       --ok: #34d399;
+      --ok-border: rgba(52, 211, 153, 0.32);
+      --ok-bg: rgba(52, 211, 153, 0.08);
+      --err: #fca5a5;
+      --err-border: rgba(248, 113, 113, 0.35);
       --radius: 20px;
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --radius-sm: 12px;
+      --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -41,78 +56,93 @@
 
     html {
       scroll-behavior: smooth;
+      scrollbar-color: rgba(255, 255, 255, 0.2) var(--bg);
+      scrollbar-width: thin;
     }
 
     body {
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    /* Ambient acoustic backdrop behind frosted glass */
+    a,
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* Ambient acoustic backdrop */
     .stage-backdrop {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(52% 45% at 15% 15%, rgba(201, 36, 50, 0.28), transparent 68%),
-        radial-gradient(48% 42% at 85% 22%, rgba(124, 58, 237, 0.22), transparent 66%),
-        radial-gradient(50% 45% at 55% 88%, rgba(244, 162, 97, 0.14), transparent 70%);
-      filter: blur(48px);
+        radial-gradient(50% 44% at 14% 12%, rgba(201, 36, 50, 0.24), transparent 68%),
+        radial-gradient(46% 40% at 86% 18%, rgba(99, 102, 241, 0.16), transparent 66%),
+        radial-gradient(48% 42% at 52% 90%, rgba(244, 162, 97, 0.11), transparent 70%);
+      filter: blur(52px);
     }
 
     .container {
-      width: min(1040px, 92%);
+      width: min(1060px, 92%);
       margin: 0 auto;
     }
 
-    /* Frosted Sticky Header */
+    /* Sticky Frosted Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(12, 10, 18, 0.62);
+      z-index: 30;
+      background: rgba(10, 9, 15, 0.72);
       backdrop-filter: blur(22px) saturate(150%);
       -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border-bottom: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      padding: 12px 0;
       gap: 16px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       text-decoration: none;
       color: var(--ink);
+      font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       letter-spacing: -0.02em;
+      min-height: 44px;
     }
 
     .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       object-fit: cover;
-      border: 1px solid var(--glass-highlight);
+      border: 1px solid var(--border-strong);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 8px;
     }
 
     .nav-links a {
@@ -120,24 +150,44 @@
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 500;
-      transition: color 0.15s ease;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: color 0.18s var(--ease-out), background 0.18s var(--ease-out);
     }
 
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
+    .nav-links a:hover {
       color: var(--ink);
-      outline: none;
+      background: var(--surface-subtle);
     }
 
-    /* Hero Stage */
+    .nav-mobile-cta {
+      display: none;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      align-items: center;
+      transition: background 0.18s var(--ease-out);
+    }
+
+    .nav-mobile-cta:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Main Layout */
     main {
-      padding: 52px 0 72px;
+      padding: 56px 0 80px;
     }
 
     .hero-stage {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 40px;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 44px;
       align-items: center;
     }
 
@@ -150,19 +200,19 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .logo-glass {
-      width: 88px;
-      height: 88px;
+      width: 84px;
+      height: 84px;
       padding: 6px;
       border-radius: 22px;
-      background: var(--glass);
-      border: 1px solid var(--glass-highlight);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
       flex-shrink: 0;
     }
 
@@ -178,15 +228,16 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--ink);
+      font-variant-numeric: tabular-nums;
     }
 
     .eq-bars {
@@ -225,7 +276,7 @@
 
     @keyframes eq-pulse {
       from {
-        transform: scaleY(0.45);
+        transform: scaleY(0.42);
       }
 
       to {
@@ -234,48 +285,70 @@
     }
 
     h1 {
-      font-size: clamp(2.3rem, 4.8vw, 3.4rem);
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.6vw, 3.35rem);
+      font-weight: 700;
       letter-spacing: -0.035em;
-      line-height: 1.06;
+      line-height: 1.07;
       color: var(--ink);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      text-wrap: balance;
     }
 
     .hero-lead {
       color: var(--ink-muted);
-      font-size: 1.05rem;
-      max-width: 48ch;
+      font-size: 1.04rem;
+      max-width: 50ch;
       margin-bottom: 24px;
     }
 
-    .audio-specs {
+    /* Interactive Audio Mode Preview Strip */
+    .signal-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .audio-chip {
+    .signal-btn {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      padding: 6px 12px;
+      font-weight: 500;
+      padding: 8px 13px;
+      min-height: 38px;
       border-radius: 999px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--amber);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      transition: color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), background 0.18s var(--ease-out);
     }
 
-    /* Frosted Glass Download Panel */
+    .signal-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .signal-btn[aria-pressed="true"] {
+      color: var(--amber);
+      border-color: rgba(244, 162, 97, 0.45);
+      background: rgba(244, 162, 97, 0.08);
+    }
+
+    .signal-detail {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      min-height: 1.4em;
+    }
+
+    /* Release Download Console */
     .glass-panel {
-      background: var(--glass-strong);
-      border: 1px solid var(--glass-highlight);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 26px;
       backdrop-filter: blur(26px) saturate(160%);
       -webkit-backdrop-filter: blur(26px) saturate(160%);
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .box-top {
@@ -286,10 +359,11 @@
       gap: 10px;
       padding-bottom: 16px;
       margin-bottom: 18px;
-      border-bottom: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--border);
     }
 
     .box-title {
+      font-family: var(--font-display);
       font-size: 1.18rem;
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -305,41 +379,49 @@
     .version-badge,
     .download-count-badge {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--glass-subtle);
-      border: 1px solid var(--glass-border);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
       color: var(--ink);
       font-variant-numeric: tabular-nums;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .download-count-badge {
-      color: #6ee7b7;
-      border-color: rgba(52, 211, 153, 0.35);
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
     }
 
     .primary-cta {
+      flex: 1 1 auto;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       width: 100%;
-      padding: 15px 22px;
-      border-radius: 12px;
+      min-height: 52px;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
       background: var(--accent);
       color: var(--accent-ink);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       text-decoration: none;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-      transition: background 0.15s ease, transform 0.12s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      transition: background 0.18s var(--ease-out), transform 0.12s var(--ease-out);
     }
 
     .primary-cta:hover {
@@ -350,74 +432,63 @@
       transform: translateY(1px);
     }
 
-    .primary-cta:focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: 2px;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 10px;
-      align-items: stretch;
-    }
-
-    .cta-row .primary-cta {
-      flex: 1 1 auto;
-    }
-
     .copy-url-btn {
+      min-height: 52px;
       padding: 0 16px;
-      border-radius: 12px;
-      background: var(--glass-subtle);
-      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
       color: var(--ink);
       font-size: 0.86rem;
       font-weight: 600;
-      cursor: pointer;
       white-space: nowrap;
       font-family: var(--font-sans);
-      transition: background 0.15s ease;
+      transition: background 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
     }
 
     .copy-url-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-strong);
     }
 
-    .mobile-hint {
-      display: none;
-      margin-top: 8px;
+    .primary-meta {
+      margin-top: 14px;
       text-align: center;
-      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
       color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
     }
 
     .download-feedback {
-      margin-top: 10px;
-      padding: 9px 12px;
+      margin-top: 12px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       text-align: center;
-      background: var(--glass-subtle);
-      border: 1px solid var(--glass-border);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
       color: var(--ink-muted);
     }
 
     .download-feedback[data-state="success"] {
-      color: #6ee7b7;
-      border-color: rgba(52, 211, 153, 0.35);
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
     }
 
     .download-feedback[data-state="error"] {
-      color: #fca5a5;
-      border-color: rgba(248, 113, 113, 0.35);
+      color: var(--err);
+      border-color: var(--err-border);
     }
 
-    .primary-meta {
-      margin-top: 12px;
+    .mobile-hint {
+      display: none;
+      margin-top: 10px;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
     }
 
     .variant-list {
@@ -425,7 +496,7 @@
       gap: 8px;
       margin-top: 18px;
       padding-top: 16px;
-      border-top: 1px solid var(--glass-border);
+      border-top: 1px solid var(--border);
     }
 
     .variant-row {
@@ -435,35 +506,39 @@
       justify-content: space-between;
       gap: 12px;
       padding: 11px 14px;
-      border-radius: 12px;
-      background: var(--glass-subtle);
-      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
     }
 
     .variant-name {
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--ink);
       word-break: break-all;
     }
 
     .variant-size {
-      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
     }
 
     .variant-btn {
+      min-height: 38px;
       padding: 7px 14px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid var(--glass-highlight);
+      border: 1px solid var(--border-strong);
       color: var(--ink);
       font-size: 0.82rem;
       font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
-      transition: background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.18s var(--ease-out);
     }
 
     .variant-btn:hover {
@@ -480,10 +555,10 @@
       color: var(--ink-muted);
       font-size: 0.85rem;
       font-weight: 600;
-      cursor: pointer;
       text-decoration: underline;
       text-underline-offset: 4px;
       font-family: var(--font-sans);
+      padding: 6px 0;
     }
 
     .notes-toggle:hover {
@@ -492,16 +567,16 @@
 
     .release-notes {
       display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(8, 7, 12, 0.55);
-      border: 1px solid var(--glass-border);
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(8, 7, 12, 0.65);
+      border: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: #dedae6;
       white-space: pre-wrap;
-      max-height: 200px;
+      max-height: 220px;
       overflow-y: auto;
     }
 
@@ -509,30 +584,33 @@
       display: block;
     }
 
-    /* Frosted Feature Ledger */
+    /* Sections */
     .section-block {
-      margin-top: 68px;
+      margin-top: 76px;
     }
 
     .section-heading {
-      font-size: 1.55rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.5vw, 1.8rem);
       font-weight: 700;
       letter-spacing: -0.025em;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      text-wrap: balance;
     }
 
     .section-lead {
       color: var(--ink-muted);
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       margin-bottom: 24px;
       max-width: 62ch;
     }
 
+    /* Precision Feature Ledger */
     .feature-glass-ledger {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       backdrop-filter: blur(20px) saturate(145%);
       -webkit-backdrop-filter: blur(20px) saturate(145%);
@@ -541,14 +619,19 @@
 
     .feature-row {
       display: flex;
-      gap: 14px;
+      gap: 15px;
       align-items: flex-start;
-      padding: 22px;
-      border-bottom: 1px solid var(--glass-border);
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.18s var(--ease-out);
+    }
+
+    .feature-row:hover {
+      background: rgba(255, 255, 255, 0.025);
     }
 
     .feature-row:nth-child(even) {
-      border-left: 1px solid var(--glass-border);
+      border-left: 1px solid var(--border);
     }
 
     .feature-row:nth-last-child(-n+2) {
@@ -556,11 +639,11 @@
     }
 
     .feature-icon {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      background: var(--glass-subtle);
-      border: 1px solid var(--glass-highlight);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -568,17 +651,18 @@
     }
 
     .feature-row h3 {
-      font-size: 0.98rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .feature-row p {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--ink-muted);
     }
 
-    /* Frosted Install Steps */
+    /* Install Guide Strip */
     .guide-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -586,8 +670,8 @@
     }
 
     .guide-step {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
       backdrop-filter: blur(18px) saturate(140%);
@@ -595,12 +679,13 @@
     }
 
     .guide-step h3 {
-      font-size: 0.98rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       color: var(--ink);
     }
 
@@ -610,33 +695,78 @@
     }
 
     .guide-step p {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--ink-muted);
     }
 
-    footer {
-      margin-top: 64px;
-      border-top: 1px solid var(--glass-border);
-      padding: 24px 0 36px;
+    .guide-step code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    /* Build Specs / Trust Strip */
+    .specs-strip {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding: 18px 22px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .spec-item-label {
+      font-size: 0.78rem;
       color: var(--ink-muted);
-      font-size: 0.85rem;
+      margin-bottom: 3px;
+    }
+
+    .spec-item-value {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 72px;
+      border-top: 1px solid var(--border);
+      padding: 26px 0 36px;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
     footer a {
       color: var(--ink);
       text-decoration: underline;
-      text-underline-offset: 3px;
+      text-underline-offset: 4px;
+      transition: opacity 0.15s ease;
     }
 
     footer a:hover {
-      opacity: 0.85;
+      opacity: 0.82;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .hero-stage {
         grid-template-columns: 1fr;
       }
@@ -650,7 +780,7 @@
       }
 
       .feature-row:nth-last-child(-n+2) {
-        border-bottom: 1px solid var(--glass-border);
+        border-bottom: 1px solid var(--border);
       }
 
       .feature-row:last-child {
@@ -660,18 +790,10 @@
       .guide-strip {
         grid-template-columns: 1fr;
       }
-    }
 
-    .nav-mobile-cta {
-      display: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
+      .specs-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 600px) {
@@ -681,15 +803,14 @@
 
       .nav-mobile-cta {
         display: inline-flex;
-        align-items: center;
       }
 
       main {
-        padding: 24px 0 48px;
+        padding: 28px 0 52px;
       }
 
       .hero-stage {
-        gap: 24px;
+        gap: 26px;
       }
 
       .logo-glass {
@@ -703,7 +824,7 @@
       }
 
       h1 {
-        font-size: clamp(1.85rem, 7.5vw, 2.4rem);
+        font-size: clamp(1.9rem, 7.6vw, 2.4rem);
       }
 
       .hero-lead {
@@ -715,17 +836,8 @@
         padding: 18px;
       }
 
-      .primary-cta {
-        padding: 14px 16px;
-        font-size: 0.96rem;
-      }
-
       .cta-row {
         flex-direction: column;
-      }
-
-      .copy-url-btn {
-        padding: 11px 16px;
       }
 
       .mobile-hint {
@@ -733,15 +845,34 @@
       }
 
       .feature-row {
-        padding: 16px;
+        padding: 18px;
       }
 
       .guide-step {
-        padding: 16px;
+        padding: 18px;
       }
 
       .section-block {
-        margin-top: 44px;
+        margin-top: 52px;
+      }
+
+      .specs-strip {
+        grid-template-columns: 1fr 1fr;
+        padding: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .eq-bars span {
+        animation: none;
+      }
+
+      * {
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -753,7 +884,7 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <img src="assets/logo.png" alt="KS Music logo" />
+        <img src="assets/logo.png" alt="KS Music app logo" />
         <span>KS Music</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -788,12 +919,17 @@
           together in one sleek Android player.
         </p>
 
-        <div class="audio-specs">
-          <span class="audio-chip">FLAC / ALAC</span>
-          <span class="audio-chip">USB DAC Bit-Perfect</span>
-          <span class="audio-chip">Word-Synced Lyrics</span>
-          <span class="audio-chip">Automix</span>
+        <div class="signal-strip" role="group" aria-label="Audio engine highlights">
+          <button type="button" class="signal-btn" aria-pressed="true"
+            data-detail="Plays lossless FLAC and ALAC streams at native bit depth without compression.">FLAC / ALAC</button>
+          <button type="button" class="signal-btn" aria-pressed="false"
+            data-detail="Bypasses Android mixer resampling to send bit-perfect audio straight to USB DACs.">USB DAC Bit-Perfect</button>
+          <button type="button" class="signal-btn" aria-pressed="false"
+            data-detail="Syllable and word-level lyric sync pulled from multiple lyric sources.">Word-Synced Lyrics</button>
+          <button type="button" class="signal-btn" aria-pressed="false"
+            data-detail="Beat-matched transitions and 0–12s true crossfade between tracks.">Automix</button>
         </div>
+        <p class="signal-detail" id="signal-detail">Plays lossless FLAC and ALAC streams at native bit depth without compression.</p>
       </div>
 
       <div class="glass-panel">
@@ -975,11 +1111,33 @@
           <p>Tap <strong>Install</strong>, open KS Music, and enjoy your playlists and Hi-Res audio.</p>
         </article>
       </div>
+
+      <div class="specs-strip" aria-label="Release details">
+        <div>
+          <div class="spec-item-label">Architecture</div>
+          <div class="spec-item-value">Universal APK</div>
+        </div>
+        <div>
+          <div class="spec-item-label">Platform</div>
+          <div class="spec-item-value">Android 8.0+</div>
+        </div>
+        <div>
+          <div class="spec-item-label">Distribution</div>
+          <div class="spec-item-value">Signed GitHub Release</div>
+        </div>
+        <div>
+          <div class="spec-item-label">Ads &amp; Trackers</div>
+          <div class="spec-item-value">None</div>
+        </div>
+      </div>
     </section>
 
     <footer>
       <span>KS Music &middot; Android APK Downloader</span>
-      <span>Developed by <a href="https://github.com/Vijay-KS-CDR" target="_blank" rel="noopener noreferrer">Vijay</a></span>
+      <div class="footer-links">
+        <a href="https://github.com/Vijay-KS-CDR/KS-Music/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <span>Developed by <a href="https://github.com/Vijay-KS-CDR" target="_blank" rel="noopener noreferrer">Vijay</a></span>
+      </div>
     </footer>
   </main>
 
@@ -1006,6 +1164,18 @@
       const primaryMeta = document.getElementById("primary-meta");
       const downloadFeedback = document.getElementById("download-feedback");
       const copyUrlBtn = document.getElementById("copy-url-btn");
+      const signalButtons = document.querySelectorAll(".signal-btn");
+      const signalDetail = document.getElementById("signal-detail");
+
+      signalButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          signalButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          if (signalDetail) {
+            signalDetail.textContent = btn.getAttribute("data-detail") || "";
+          }
+        });
+      });
 
       function setFeedback(message, state) {
         downloadFeedback.textContent = message;
@@ -1053,6 +1223,7 @@
           setFeedback("Could not copy automatically — long-press the download button to copy.", "error");
         });
       });
+
       const variantList = document.getElementById("variant-list");
       const notesWrap = document.getElementById("notes-wrap");
       const notesToggle = document.getElementById("notes-toggle");
@@ -1153,9 +1324,11 @@
           }
         })
         .catch(() => {
+          statusPill.textContent = "v1.0 Ready";
+          releaseTag.textContent = "v1.0";
           applyDirectUrl(DIRECT_APK_URL);
           primaryMeta.textContent = "app-prod-universal-release.apk · 88.1 MB · v1.0";
-          setFeedback("Live release metadata unavailable; direct v1.0 APK link is ready.", "error");
+          setFeedback("Direct download ready (live GitHub metadata unavailable right now).", "error");
         });
     })();
   </script>
