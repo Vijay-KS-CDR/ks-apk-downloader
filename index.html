@@ -7,7 +7,7 @@
   <title>KS Music — Download Android APK</title>
   <meta name="description"
     content="Download KS Music APK for Android. Ad-free Hi-Res music streaming, word-synced lyrics, offline downloads, and bit-perfect USB DAC audio." />
-  <meta name="theme-color" content="#08070b" />
+  <meta name="theme-color" content="#06060a" />
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,25 +16,26 @@
     rel="stylesheet" />
   <style>
     :root {
-      --bg: #08070b;
-      --surface: rgba(20, 18, 28, 0.72);
-      --surface-elevated: rgba(26, 23, 36, 0.84);
-      --surface-subtle: rgba(255, 255, 255, 0.045);
-      --border: rgba(255, 255, 255, 0.11);
+      --bg: #06060a;
+      --bg-grid: rgba(255, 255, 255, 0.028);
+      --surface: rgba(18, 17, 26, 0.78);
+      --surface-elevated: rgba(24, 22, 34, 0.9);
+      --surface-subtle: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.1);
       --border-strong: rgba(255, 255, 255, 0.2);
-      --ink: #f6f4f0;
-      --ink-muted: #b8b3c5;
-      --accent: #c92432;
-      --accent-hover: #b01c29;
+      --ink: #f7f5f0;
+      --ink-muted: #aba6bc;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
       --accent-ink: #ffffff;
-      --amber: #f4a261;
-      --ok: #34d399;
-      --ok-border: rgba(52, 211, 153, 0.32);
-      --ok-bg: rgba(52, 211, 153, 0.08);
+      --amber: #f59e0b;
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --ok-border: rgba(16, 185, 129, 0.35);
       --err: #fca5a5;
-      --err-border: rgba(248, 113, 113, 0.35);
-      --radius: 20px;
-      --radius-sm: 12px;
+      --err-border: rgba(248, 113, 113, 0.38);
+      --radius: 24px;
+      --radius-sm: 14px;
       --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
       --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -68,7 +69,6 @@
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
 
     a,
@@ -81,59 +81,70 @@
       outline-offset: 3px;
     }
 
-    /* Ambient acoustic backdrop */
+    /* Subtle studio grid + acoustic glow */
     .stage-backdrop {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background:
-        radial-gradient(50% 44% at 14% 12%, rgba(201, 36, 50, 0.24), transparent 68%),
-        radial-gradient(46% 40% at 86% 18%, rgba(99, 102, 241, 0.16), transparent 66%),
-        radial-gradient(48% 42% at 52% 90%, rgba(244, 162, 97, 0.11), transparent 70%);
-      filter: blur(52px);
+      background-image:
+        radial-gradient(56% 42% at 50% 0%, rgba(225, 29, 72, 0.2), transparent 65%),
+        radial-gradient(40% 35% at 85% 28%, rgba(245, 158, 11, 0.11), transparent 65%),
+        radial-gradient(45% 40% at 15% 75%, rgba(99, 102, 241, 0.12), transparent 65%),
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
     }
 
     .container {
-      width: min(1060px, 92%);
+      width: min(1100px, 92%);
       margin: 0 auto;
     }
 
-    /* Sticky Frosted Header */
-    header {
+    /* Floating Pill Navigation */
+    .nav-wrap {
       position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(10, 9, 15, 0.72);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border-bottom: 1px solid var(--border);
+      top: 14px;
+      z-index: 40;
+      padding: 0 16px;
+      margin-top: 14px;
+    }
+
+    header.nav-pill {
+      width: min(1060px, 100%);
+      margin: 0 auto;
+      background: rgba(14, 13, 20, 0.78);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 10px 8px 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
 
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0;
       gap: 16px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
       color: var(--ink);
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       letter-spacing: -0.02em;
-      min-height: 44px;
+      min-height: 40px;
     }
 
     .brand img {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
       object-fit: cover;
       border: 1px solid var(--border-strong);
@@ -142,16 +153,16 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .nav-links a {
       color: var(--ink-muted);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      padding: 8px 12px;
-      border-radius: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
       transition: color 0.18s var(--ease-out), background 0.18s var(--ease-out);
     }
 
@@ -160,81 +171,60 @@
       background: var(--surface-subtle);
     }
 
-    .nav-mobile-cta {
-      display: none;
-      padding: 10px 16px;
-      min-height: 44px;
-      border-radius: 10px;
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      min-height: 40px;
+      border-radius: 999px;
       background: var(--accent);
       color: var(--accent-ink);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
-      align-items: center;
-      transition: background 0.18s var(--ease-out);
+      transition: background 0.18s var(--ease-out), transform 0.12s var(--ease-out);
     }
 
-    .nav-mobile-cta:hover {
+    .nav-cta:hover {
       background: var(--accent-hover);
     }
 
-    /* Main Layout */
+    /* Main */
     main {
-      padding: 56px 0 80px;
+      padding: 48px 0 84px;
     }
 
-    .hero-stage {
+    /* Hero Layout */
+    .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
       gap: 44px;
       align-items: center;
     }
 
-    .hero-stage>* {
+    .hero-grid>* {
       min-width: 0;
     }
 
-    .album-lockup {
+    .status-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .logo-glass {
-      width: 84px;
-      height: 84px;
-      padding: 6px;
-      border-radius: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
-      flex-shrink: 0;
-    }
-
-    .logo-glass img {
-      width: 100%;
-      height: 100%;
-      border-radius: 16px;
-      object-fit: cover;
-      display: block;
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
     .eq-pill {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      font-size: 0.84rem;
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
@@ -251,7 +241,7 @@
       width: 2.5px;
       border-radius: 2px;
       background: var(--accent);
-      animation: eq-pulse 1.1s ease-in-out infinite alternate;
+      animation: eq-pulse 1s ease-in-out infinite alternate;
     }
 
     .eq-bars span:nth-child(1) {
@@ -261,22 +251,22 @@
 
     .eq-bars span:nth-child(2) {
       height: 13px;
-      animation-delay: 0.25s;
+      animation-delay: 0.22s;
     }
 
     .eq-bars span:nth-child(3) {
       height: 8px;
-      animation-delay: 0.45s;
+      animation-delay: 0.44s;
     }
 
     .eq-bars span:nth-child(4) {
       height: 11px;
-      animation-delay: 0.15s;
+      animation-delay: 0.14s;
     }
 
     @keyframes eq-pulse {
       from {
-        transform: scaleY(0.42);
+        transform: scaleY(0.38);
       }
 
       to {
@@ -284,12 +274,24 @@
       }
     }
 
+    .download-count-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      font-variant-numeric: tabular-nums;
+    }
+
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.25rem, 4.6vw, 3.35rem);
+      font-size: clamp(2.5rem, 5.2vw, 3.9rem);
       font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.07;
+      letter-spacing: -0.04em;
+      line-height: 1.03;
       color: var(--ink);
       margin-bottom: 18px;
       text-wrap: balance;
@@ -297,87 +299,58 @@
 
     .hero-lead {
       color: var(--ink-muted);
-      font-size: 1.04rem;
-      max-width: 50ch;
-      margin-bottom: 24px;
+      font-size: 1.06rem;
+      max-width: 48ch;
+      margin-bottom: 28px;
     }
 
-    /* Interactive Audio Mode Preview Strip */
-    .signal-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .signal-btn {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 8px 13px;
-      min-height: 38px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink-muted);
-      transition: color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), background 0.18s var(--ease-out);
-    }
-
-    .signal-btn:hover {
-      color: var(--ink);
-      border-color: var(--border-strong);
-    }
-
-    .signal-btn[aria-pressed="true"] {
-      color: var(--amber);
-      border-color: rgba(244, 162, 97, 0.45);
-      background: rgba(244, 162, 97, 0.08);
-    }
-
-    .signal-detail {
-      margin-top: 12px;
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-      min-height: 1.4em;
-    }
-
-    /* Release Download Console */
-    .glass-panel {
+    /* Download Console Card */
+    .download-console {
       background: var(--surface-elevated);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
-      padding: 26px;
-      backdrop-filter: blur(26px) saturate(160%);
-      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      padding: 22px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
-    .box-top {
+    .console-head {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    .box-title {
+    .console-app {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .console-app img {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+    }
+
+    .console-title {
       font-family: var(--font-display);
-      font-size: 1.18rem;
+      font-size: 1.1rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
-    .box-badges {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .console-sub {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
     }
 
-    .version-badge,
-    .download-count-badge {
+    .version-badge {
       font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 600;
@@ -385,17 +358,8 @@
       border-radius: 999px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      color: var(--ink);
+      color: var(--amber);
       font-variant-numeric: tabular-nums;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .download-count-badge {
-      color: var(--ok);
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
     }
 
     .cta-row {
@@ -410,17 +374,16 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      width: 100%;
-      min-height: 52px;
-      padding: 14px 20px;
+      min-height: 54px;
+      padding: 14px 22px;
       border-radius: var(--radius-sm);
       background: var(--accent);
       color: var(--accent-ink);
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
       text-decoration: none;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.32);
       transition: background 0.18s var(--ease-out), transform 0.12s var(--ease-out);
     }
 
@@ -433,29 +396,27 @@
     }
 
     .copy-url-btn {
-      min-height: 52px;
-      padding: 0 16px;
+      min-height: 54px;
+      padding: 0 18px;
       border-radius: var(--radius-sm);
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--ink);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       white-space: nowrap;
       font-family: var(--font-sans);
-      transition: background 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+      transition: background 0.18s var(--ease-out);
     }
 
     .copy-url-btn:hover {
       background: rgba(255, 255, 255, 0.12);
-      border-color: var(--border-strong);
     }
 
     .primary-meta {
-      margin-top: 14px;
-      text-align: center;
+      margin-top: 12px;
       font-family: var(--font-mono);
-      font-size: 0.79rem;
+      font-size: 0.77rem;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
       word-break: break-word;
@@ -466,7 +427,6 @@
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 0.83rem;
-      text-align: center;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--ink-muted);
@@ -486,7 +446,6 @@
     .mobile-hint {
       display: none;
       margin-top: 10px;
-      text-align: center;
       font-size: 0.8rem;
       color: var(--ink-muted);
     }
@@ -494,8 +453,8 @@
     .variant-list {
       display: grid;
       gap: 8px;
-      margin-top: 18px;
-      padding-top: 16px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
@@ -505,7 +464,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
       background: var(--surface-subtle);
       border: 1px solid var(--border);
@@ -513,52 +472,45 @@
 
     .variant-name {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink);
       word-break: break-all;
     }
 
     .variant-size {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
     }
 
     .variant-btn {
-      min-height: 38px;
-      padding: 7px 14px;
+      min-height: 36px;
+      padding: 6px 14px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid var(--border-strong);
       color: var(--ink);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       text-decoration: none;
-      white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      transition: background 0.18s var(--ease-out);
-    }
-
-    .variant-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
     }
 
     .notes-wrap {
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .notes-toggle {
       background: none;
       border: none;
       color: var(--ink-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 4px;
       font-family: var(--font-sans);
-      padding: 6px 0;
+      padding: 4px 0;
     }
 
     .notes-toggle:hover {
@@ -570,13 +522,13 @@
       margin-top: 10px;
       padding: 14px;
       border-radius: var(--radius-sm);
-      background: rgba(8, 7, 12, 0.65);
+      background: rgba(6, 6, 10, 0.78);
       border: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: #dedae6;
       white-space: pre-wrap;
-      max-height: 220px;
+      max-height: 200px;
       overflow-y: auto;
     }
 
@@ -584,85 +536,232 @@
       display: block;
     }
 
-    /* Sections */
+    /* Interactive Android Player Showcase */
+    .player-device {
+      background: linear-gradient(165deg, rgba(28, 25, 40, 0.95), rgba(11, 10, 17, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 32px;
+      padding: 20px;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .player-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .dac-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .player-artwork {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 25%, rgba(225, 29, 72, 0.45), rgba(20, 18, 30, 0.95) 70%);
+      border: 1px solid var(--border);
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .player-artwork img {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .player-track-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .player-track-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .player-progress {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .player-progress-fill {
+      width: 62%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--amber));
+      border-radius: 999px;
+    }
+
+    .player-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .signal-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 9px 10px;
+      min-height: 38px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      transition: color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), background 0.18s var(--ease-out);
+    }
+
+    .signal-btn:hover {
+      color: var(--ink);
+    }
+
+    .signal-btn[aria-pressed="true"] {
+      color: var(--ink);
+      border-color: rgba(225, 29, 72, 0.55);
+      background: rgba(225, 29, 72, 0.14);
+    }
+
+    .signal-detail {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      background: rgba(6, 6, 10, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      min-height: 54px;
+    }
+
+    /* Bento Feature Architecture */
     .section-block {
-      margin-top: 76px;
+      margin-top: 84px;
     }
 
     .section-heading {
       font-family: var(--font-display);
-      font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
       font-weight: 700;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
       margin-bottom: 8px;
       text-wrap: balance;
     }
 
     .section-lead {
       color: var(--ink-muted);
-      font-size: 0.98rem;
-      margin-bottom: 24px;
-      max-width: 62ch;
+      font-size: 1rem;
+      margin-bottom: 28px;
+      max-width: 60ch;
     }
 
-    /* Precision Feature Ledger */
-    .feature-glass-ledger {
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .bento-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      backdrop-filter: blur(20px) saturate(145%);
-      -webkit-backdrop-filter: blur(20px) saturate(145%);
-      overflow: hidden;
-    }
-
-    .feature-row {
-      display: flex;
-      gap: 15px;
-      align-items: flex-start;
       padding: 24px;
-      border-bottom: 1px solid var(--border);
-      transition: background 0.18s var(--ease-out);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
     }
 
-    .feature-row:hover {
-      background: rgba(255, 255, 255, 0.025);
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
     }
 
-    .feature-row:nth-child(even) {
-      border-left: 1px solid var(--border);
+    .bento-wide {
+      grid-column: span 4;
     }
 
-    .feature-row:nth-last-child(-n+2) {
-      border-bottom: none;
+    .bento-tall {
+      grid-column: span 2;
     }
 
-    .feature-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+    .bento-half {
+      grid-column: span 3;
+    }
+
+    .bento-third {
+      grid-column: span 2;
+    }
+
+    .bento-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: var(--surface-subtle);
       border: 1px solid var(--border-strong);
       display: grid;
       place-items: center;
-      flex-shrink: 0;
       color: var(--amber);
     }
 
-    .feature-row h3 {
+    .bento-card h3 {
       font-family: var(--font-display);
-      font-size: 1rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
-    .feature-row p {
+    .bento-card p {
       font-size: 0.92rem;
       color: var(--ink-muted);
     }
 
-    /* Install Guide Strip */
+    .lyric-preview {
+      margin-top: 6px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(6, 6, 10, 0.65);
+      border: 1px solid var(--border);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .lyric-preview .active-line {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .lyric-preview .dim-line {
+      color: rgba(171, 166, 188, 0.45);
+    }
+
+    /* Install Strip */
     .guide-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -673,20 +772,17 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      padding: 24px;
     }
 
     .guide-step h3 {
       font-family: var(--font-display);
-      font-size: 1rem;
+      font-size: 1.04rem;
       font-weight: 700;
       margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 9px;
-      color: var(--ink);
     }
 
     .guide-step svg {
@@ -695,7 +791,7 @@
     }
 
     .guide-step p {
-      font-size: 0.9rem;
+      font-size: 0.91rem;
       color: var(--ink-muted);
     }
 
@@ -709,13 +805,12 @@
       color: var(--ink);
     }
 
-    /* Build Specs / Trust Strip */
     .specs-strip {
-      margin-top: 20px;
+      margin-top: 18px;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      padding: 18px 22px;
+      gap: 14px;
+      padding: 20px 24px;
       border-radius: var(--radius);
       background: var(--surface);
       border: 1px solid var(--border);
@@ -729,16 +824,15 @@
 
     .spec-item-value {
       font-family: var(--font-mono);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--ink);
     }
 
-    /* Footer */
     footer {
-      margin-top: 72px;
+      margin-top: 80px;
       border-top: 1px solid var(--border);
-      padding: 26px 0 36px;
+      padding: 26px 0 38px;
       color: var(--ink-muted);
       font-size: 0.88rem;
       display: flex;
@@ -759,32 +853,18 @@
       color: var(--ink);
       text-decoration: underline;
       text-underline-offset: 4px;
-      transition: opacity 0.15s ease;
     }
 
-    footer a:hover {
-      opacity: 0.82;
-    }
-
-    @media (max-width: 880px) {
-      .hero-stage {
+    @media (max-width: 920px) {
+      .hero-grid {
         grid-template-columns: 1fr;
       }
 
-      .feature-glass-ledger {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-row:nth-child(even) {
-        border-left: none;
-      }
-
-      .feature-row:nth-last-child(-n+2) {
-        border-bottom: 1px solid var(--border);
-      }
-
-      .feature-row:last-child {
-        border-bottom: none;
+      .bento-wide,
+      .bento-tall,
+      .bento-half,
+      .bento-third {
+        grid-column: span 6;
       }
 
       .guide-strip {
@@ -801,39 +881,8 @@
         display: none;
       }
 
-      .nav-mobile-cta {
-        display: inline-flex;
-      }
-
       main {
-        padding: 28px 0 52px;
-      }
-
-      .hero-stage {
-        gap: 26px;
-      }
-
-      .logo-glass {
-        width: 68px;
-        height: 68px;
-        border-radius: 18px;
-      }
-
-      .logo-glass img {
-        border-radius: 12px;
-      }
-
-      h1 {
-        font-size: clamp(1.9rem, 7.6vw, 2.4rem);
-      }
-
-      .hero-lead {
-        font-size: 0.96rem;
-        margin-bottom: 18px;
-      }
-
-      .glass-panel {
-        padding: 18px;
+        padding: 28px 0 56px;
       }
 
       .cta-row {
@@ -844,21 +893,8 @@
         display: block;
       }
 
-      .feature-row {
-        padding: 18px;
-      }
-
-      .guide-step {
-        padding: 18px;
-      }
-
       .section-block {
-        margin-top: 52px;
-      }
-
-      .specs-strip {
-        grid-template-columns: 1fr 1fr;
-        padding: 16px;
+        margin-top: 56px;
       }
     }
 
@@ -881,103 +917,126 @@
 <body>
   <div class="stage-backdrop" aria-hidden="true"></div>
 
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <img src="assets/logo.png" alt="KS Music app logo" />
-        <span>KS Music</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#download">Download</a>
-        <a href="#features">Sound &amp; Features</a>
-        <a href="#install">How to Install</a>
-      </nav>
-      <a class="nav-mobile-cta"
-        href="https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk">Get
-        APK</a>
-    </div>
-  </header>
+  <div class="nav-wrap">
+    <header class="nav-pill">
+      <div class="nav">
+        <a href="#" class="brand">
+          <img src="assets/logo.png" alt="KS Music app logo" />
+          <span>KS Music</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#download">Download</a>
+          <a href="#features">Features</a>
+          <a href="#install">Install</a>
+        </nav>
+        <a class="nav-cta"
+          href="https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk">Get
+          APK</a>
+      </div>
+    </header>
+  </div>
 
   <main class="container">
-    <section id="download" class="hero-stage" aria-labelledby="hero-title">
+    <section id="download" class="hero-grid" aria-labelledby="hero-title">
       <div>
-        <div class="album-lockup">
-          <div class="logo-glass">
-            <img src="assets/logo.png" alt="KS Music app icon" />
-          </div>
+        <div class="status-row">
           <div class="eq-pill" role="status" aria-live="polite">
             <span class="eq-bars" aria-hidden="true">
               <span></span><span></span><span></span><span></span>
             </span>
             <span id="status-pill">Android App</span>
           </div>
+          <span class="download-count-badge" id="download-count-badge" hidden></span>
         </div>
 
-        <h1 id="hero-title">Feel every note in pure lossless audio.</h1>
+        <h1 id="hero-title">Pure lossless music, built for Android.</h1>
         <p class="hero-lead">
-          KS Music brings ad-free streaming, word-synced lyrics, offline downloads, and bit-perfect USB DAC playback
-          together in one sleek Android player.
+          Ad-free Hi-Res streaming, word-synced lyrics, offline downloads, and bit-perfect USB DAC output in one fast,
+          distraction-free player.
         </p>
 
-        <div class="signal-strip" role="group" aria-label="Audio engine highlights">
-          <button type="button" class="signal-btn" aria-pressed="true"
-            data-detail="Plays lossless FLAC and ALAC streams at native bit depth without compression.">FLAC / ALAC</button>
-          <button type="button" class="signal-btn" aria-pressed="false"
-            data-detail="Bypasses Android mixer resampling to send bit-perfect audio straight to USB DACs.">USB DAC Bit-Perfect</button>
-          <button type="button" class="signal-btn" aria-pressed="false"
-            data-detail="Syllable and word-level lyric sync pulled from multiple lyric sources.">Word-Synced Lyrics</button>
-          <button type="button" class="signal-btn" aria-pressed="false"
-            data-detail="Beat-matched transitions and 0–12s true crossfade between tracks.">Automix</button>
+        <div class="download-console">
+          <div class="console-head">
+            <div class="console-app">
+              <img src="assets/logo.png" alt="KS Music icon" />
+              <div>
+                <div class="console-title" id="release-name">KS Music for Android</div>
+                <div class="console-sub">Signed GitHub Release &middot; Universal APK</div>
+              </div>
+            </div>
+            <span class="version-badge" id="release-tag">Latest</span>
+          </div>
+
+          <div class="cta-row">
+            <a id="primary-download" class="primary-cta"
+              href="https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M4 19h16" />
+              </svg>
+              <span id="primary-cta-label">Download KS Music APK</span>
+            </a>
+            <button type="button" class="copy-url-btn" id="copy-url-btn">Copy Link</button>
+          </div>
+
+          <p class="primary-meta" id="primary-meta">app-prod-universal-release.apk &middot; 88.1 MB &middot; v1.0</p>
+          <p class="download-feedback" id="download-feedback" role="status" aria-live="polite" hidden></p>
+          <p class="mobile-hint">On Android: if it opens in the GitHub app, tap &amp; hold the button and choose
+            <strong>Download link</strong>, or open in Chrome.
+          </p>
+
+          <div class="variant-list" id="variant-list" hidden></div>
+
+          <div class="notes-wrap" id="notes-wrap" hidden>
+            <button class="notes-toggle" id="notes-toggle" type="button">What’s new in this version</button>
+            <pre class="release-notes" id="release-notes"></pre>
+          </div>
         </div>
-        <p class="signal-detail" id="signal-detail">Plays lossless FLAC and ALAC streams at native bit depth without compression.</p>
       </div>
 
-      <div class="glass-panel">
-        <div class="box-top">
-          <h2 class="box-title" id="release-name">KS Music for Android</h2>
-          <div class="box-badges">
-            <span class="download-count-badge" id="download-count-badge" hidden></span>
-            <span class="version-badge" id="release-tag">Latest</span>
+      <aside class="player-device" aria-label="KS Music audio engine preview">
+        <div class="player-topbar">
+          <span>KS AUDIO ENGINE</span>
+          <span class="dac-pill">24-BIT / 192 KHZ</span>
+        </div>
+
+        <div class="player-artwork">
+          <img src="assets/logo.png" alt="KS Music now playing artwork" />
+          <div>
+            <div class="player-track-title">Studio Lossless Playback</div>
+            <div class="player-track-meta">FLAC &middot; Bit-Perfect USB DAC</div>
           </div>
         </div>
 
-        <div class="cta-row">
-          <a id="primary-download" class="primary-cta"
-            href="https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12" />
-              <path d="m7 10 5 5 5-5" />
-              <path d="M4 19h16" />
-            </svg>
-            <span id="primary-cta-label">Download KS Music APK</span>
-          </a>
-          <button type="button" class="copy-url-btn" id="copy-url-btn">Copy Link</button>
+        <div class="player-progress" aria-hidden="true">
+          <div class="player-progress-fill"></div>
         </div>
 
-        <p class="primary-meta" id="primary-meta">app-prod-universal-release.apk &middot; 88.1 MB &middot; v1.0</p>
-        <p class="download-feedback" id="download-feedback" role="status" aria-live="polite" hidden></p>
-        <p class="mobile-hint">On Android: if it opens in the GitHub app, tap &amp; hold the button and choose
-          <strong>Download link</strong>, or open in Chrome.
-        </p>
-
-        <div class="variant-list" id="variant-list" hidden></div>
-
-        <div class="notes-wrap" id="notes-wrap" hidden>
-          <button class="notes-toggle" id="notes-toggle" type="button">What’s new in this version</button>
-          <pre class="release-notes" id="release-notes"></pre>
+        <div class="player-mode-tabs" role="group" aria-label="Audio capabilities">
+          <button type="button" class="signal-btn" aria-pressed="true"
+            data-detail="Plays lossless FLAC and ALAC streams at native bit depth without compression.">FLAC / ALAC</button>
+          <button type="button" class="signal-btn" aria-pressed="false"
+            data-detail="Bypasses Android mixer resampling to send bit-perfect audio straight to USB DACs.">USB DAC Direct</button>
+          <button type="button" class="signal-btn" aria-pressed="false"
+            data-detail="Syllable and word-level lyric sync pulled from multiple lyric sources.">Word-Synced Lyrics</button>
+          <button type="button" class="signal-btn" aria-pressed="false"
+            data-detail="Beat-matched transitions and 0–12s true crossfade between tracks.">Automix 0–12s</button>
         </div>
-      </div>
+
+        <p class="signal-detail" id="signal-detail">Plays lossless FLAC and ALAC streams at native bit depth without compression.</p>
+      </aside>
     </section>
 
     <section class="section-block" id="features">
-      <h2 class="section-heading">Crafted for music lovers</h2>
-      <p class="section-lead">Studio-grade playback controls, frosted-glass visuals, and zero interruptions.</p>
+      <h2 class="section-heading">Crafted for serious listening</h2>
+      <p class="section-lead">Every feature is tuned for clean sound, fast navigation, and zero ad interruptions.</p>
 
-      <div class="feature-glass-ledger">
-        <article class="feature-row">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      <div class="bento-grid">
+        <article class="bento-card bento-wide">
+          <div class="bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 18V5l12-2v13" />
               <circle cx="6" cy="18" r="3" />
@@ -986,14 +1045,14 @@
           </div>
           <div>
             <h3>Hi-Res &amp; Bit-Perfect USB DAC</h3>
-            <p>Stream lossless FLAC/ALAC tracks and route audio straight to your USB DAC at native sample rate and bit
-              depth.</p>
+            <p>Stream lossless FLAC and ALAC tracks and route audio directly to external USB DACs at native sample rate
+              and bit depth without Android mixer resampling.</p>
           </div>
         </article>
 
-        <article class="feature-row">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <article class="bento-card bento-tall">
+          <div class="bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 6h16" />
               <path d="M4 12h12" />
@@ -1002,13 +1061,18 @@
           </div>
           <div>
             <h3>Word-Synced Lyrics</h3>
-            <p>Sing along with smooth word and syllable-level lyric timing from multiple lyric providers.</p>
+            <p>Follow every syllable in real time with multi-provider lyric timing.</p>
+          </div>
+          <div class="lyric-preview" aria-hidden="true">
+            <div class="dim-line">Turn up the midnight dial</div>
+            <div class="active-line">Feel every note come alive</div>
+            <div class="dim-line">Lost inside the stereo</div>
           </div>
         </article>
 
-        <article class="feature-row">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <article class="bento-card bento-third">
+          <div class="bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3v12" />
               <path d="m7 10 5 5 5-5" />
@@ -1017,14 +1081,13 @@
           </div>
           <div>
             <h3>Offline &amp; Local Library</h3>
-            <p>Save albums and playlists for offline listening with embedded cover art and metadata, plus local audio
-              playback.</p>
+            <p>Save albums and playlists offline with embedded cover art, plus play local device audio.</p>
           </div>
         </article>
 
-        <article class="feature-row">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <article class="bento-card bento-third">
+          <div class="bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 3h5v5" />
               <path d="M4 20 21 3" />
@@ -1035,28 +1098,13 @@
           </div>
           <div>
             <h3>Automix &amp; True Crossfade</h3>
-            <p>Gapless playback with adjustable 0–12s crossfade, DJ-style beat-matched transitions, and a sleep timer.
-            </p>
+            <p>Gapless playback with adjustable 0–12s crossfade, beat-matched mixes, and a sleep timer.</p>
           </div>
         </article>
 
-        <article class="feature-row">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </div>
-          <div>
-            <h3>Animated Canvas &amp; Dynamic Theme</h3>
-            <p>Now-playing colors adapt to every album cover with frosted-glass bars and motion artwork.</p>
-          </div>
-        </article>
-
-        <article class="feature-row">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <article class="bento-card bento-third">
+          <div class="bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
               <path
@@ -1064,9 +1112,8 @@
             </svg>
           </div>
           <div>
-            <h3>Zero Ads, All Music</h3>
-            <p>Listen to tracks, mixes, and playlists without interruptions, with optional account sync and scrobbling.
-            </p>
+            <h3>Zero Ads &amp; Dynamic Canvas</h3>
+            <p>Adaptive album-art theming and uninterrupted listening with optional scrobbling.</p>
           </div>
         </article>
       </div>
@@ -1078,7 +1125,7 @@
       <div class="guide-strip">
         <article class="guide-step">
           <h3>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12" />
               <path d="m7 10 5 5 5-5" />
@@ -1091,7 +1138,7 @@
         </article>
         <article class="guide-step">
           <h3>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
@@ -1102,7 +1149,7 @@
         </article>
         <article class="guide-step">
           <h3>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="6 3 20 12 6 21 6 3" />
             </svg>
@@ -1143,10 +1190,7 @@
 
   <script>
     (function () {
-      // Optional: set your deployed Cloudflare Worker URL (from cloudflare-worker.js)
-      // e.g. "https://ks-music-apk.yourname.workers.dev" to bypass Android GitHub App Links.
       const DIRECT_PROXY_URL = "";
-
       const API_URL = "https://api.github.com/repos/Vijay-KS-CDR/KS-Music/releases?per_page=5";
       const DIRECT_APK_URL = "https://github.com/Vijay-KS-CDR/KS-Music/releases/download/v1.0/app-prod-universal-release.apk";
 
@@ -1159,7 +1203,7 @@
       const downloadCountBadge = document.getElementById("download-count-badge");
       let totalDownloadsCount = 0;
       const primaryDownload = document.getElementById("primary-download");
-      const mobileHeaderCta = document.querySelector(".nav-mobile-cta");
+      const navCta = document.querySelector(".nav-cta");
       const primaryLabel = document.getElementById("primary-cta-label");
       const primaryMeta = document.getElementById("primary-meta");
       const downloadFeedback = document.getElementById("download-feedback");
@@ -1186,7 +1230,7 @@
       function applyDirectUrl(githubUrl) {
         const finalUrl = activeProxy || githubUrl || DIRECT_APK_URL;
         primaryDownload.href = finalUrl;
-        if (mobileHeaderCta) mobileHeaderCta.href = finalUrl;
+        if (navCta) navCta.href = finalUrl;
         return finalUrl;
       }
 
